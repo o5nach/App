@@ -1,0 +1,11 @@
+{
+  "name": "Vers & Vergleich",
+  "short_name": "Vers & Vergleich",
+  "description": "Lern-App für den Gedichtvergleich zur Literatur um 1800 (K2, Baden-Württemberg)",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#F3F5F8",
+  "theme_color": "#1D3F72",
+  "lang": "de",
+  "icons": [{ "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }]
+}
