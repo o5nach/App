@@ -2,6 +2,186 @@
    Leerzeilen trennen Strophen und zählen nicht als Vers. */
 window.POEMS = [
   {
+    id: 'epigramm',
+    title: 'Die Sinngedichte an den Leser',
+    author: 'Gotthold Ephraim Lessing',
+    year: 'Mitte des 18. Jahrhunderts (aus Lessings „Sinngedichten“)',
+    yearShort: '1753',
+    epoch: 'aufklaerung',
+    form: 'Epigramm (Sinngedicht): 4 Verse, Kreuzreim, vierhebiger Jambus, Pointe am Schluss',
+    theme: 'Witzige Kritik an einem Literaturbetrieb, der Dichter lobt, aber nicht liest',
+    motive: ['Kritik', 'Witz', 'Pointe', 'Literaturbetrieb', 'Vernunft'],
+    text: `Wer wird nicht einen Klopstock loben?
+Doch wird ihn jeder lesen? – Nein.
+Wir wollen weniger erhoben
+Und fleißiger gelesen sein.`,
+    deutung: 'Das Epigramm baut eine Erwartung auf (V. 1: Klopstock wird von allen gelobt) und bricht sie mit einer knappen Gegenfrage und dem trockenen „Nein“. Die Pointe in V. 3 f. fordert mit der Antithese „erhoben“ – „gelesen“: Literatur soll nicht verehrt, sondern gelesen und verstanden werden. Typisch aufklärerisch: Kürze, Witz, Kritik und ein belehrender Kern.',
+    stellen: [
+      { v: [1, 2], d: 'Rhetorische Frage und Gegenfrage: Der Leser wird zum Mitdenken gezwungen; das isolierte „Nein“ ist die Wende.' },
+      { v: [3, 4], d: 'Pointe mit Antithese „erhoben“/„gelesen“ und Komparativen: Nutzen statt Bewunderung.' }
+    ]
+  },
+  {
+    id: 'fruehengraeber',
+    title: 'Die frühen Gräber',
+    author: 'Friedrich Gottlieb Klopstock',
+    year: '1764 entstanden',
+    yearShort: '1764',
+    epoch: 'aufklaerung',
+    form: 'Ode, 3 Strophen à 4 Verse, reimlos, antikisierendes Odenmaß (Empfindsamkeit)',
+    theme: 'Mondnacht als Anlass für zärtliche Erinnerung an früh verstorbene Freunde',
+    motive: ['Mond', 'Nacht', 'Freundschaft', 'Tod', 'Erinnerung', 'Empfindsamkeit'],
+    text: `Willkommen, o silberner Mond,
+Schöner, stiller Gefährt der Nacht!
+Du entfliehst? Eile nicht, bleib, Gedankenfreund!
+Sehet, er bleibt, das Gewölk wallte nur hin.
+
+Des Maies Erwachen ist nur
+Schöner noch wie die Sommernacht,
+Wenn ihm Tau, hell wie Licht, aus der Locke träuft,
+Und zu dem Hügel herauf rötlich er kömmt.
+
+Ihr Edleren, ach es bewächst
+Eure Male schon ernstes Moos!
+O wie war glücklich ich, als ich noch mit euch
+Sahe sich röten den Tag, schimmern die Nacht.`,
+    deutung: 'Der Mond wird als „Gedankenfreund“ begrüßt, die Sommernacht gepriesen. Strophe 3 wendet sich an die verstorbenen Freunde („Ihr Edleren“): Die schöne Natur ruft die Erinnerung an gemeinsames Glück und die Trauer über den Verlust wach. Typisch für die Empfindsamkeit, eine Strömung innerhalb der Aufklärung: Freundschaftskult, Gefühl, Tränen, Natur als Resonanzraum der Seele – ein Vorläufer von Goethes „An den Mond“.',
+    stellen: [
+      { v: [1, 3], d: 'Apostrophe und Personifikation: Der Mond wird zum Freund und Begleiter der Gedanken.' },
+      { v: [9, 10], d: 'Wendung zu den toten Freunden; „ernstes Moos“ als Bild der vergehenden Zeit.' },
+      { v: [11, 12], d: 'Ausruf und Erinnerung: Glück liegt in der Vergangenheit, in der Gemeinschaft der Freunde.' }
+    ]
+  },
+  {
+    id: 'abendlied',
+    title: 'Abendlied',
+    author: 'Matthias Claudius',
+    year: '1779 veröffentlicht',
+    yearShort: '1779',
+    epoch: 'aufklaerung',
+    form: '7 Strophen à 6 Verse, Schweifreim (aabccb), dreihebiger Jambus, 3. und 6. Vers länger; Volkslied- und Kirchenliedton',
+    theme: 'Abendstimmung als Anlass für Demut, Gottvertrauen und Kritik am Hochmut der Vernunft',
+    motive: ['Mond', 'Abend', 'Gott', 'Demut', 'Grenzen der Vernunft', 'Gemeinschaft'],
+    text: `Der Mond ist aufgegangen,
+Die goldnen Sternlein prangen
+Am Himmel hell und klar;
+Der Wald steht schwarz und schweiget,
+Und aus den Wiesen steiget
+Der weiße Nebel wunderbar.
+
+Wie ist die Welt so stille,
+Und in der Dämmrung Hülle
+So traulich und so hold!
+Als eine stille Kammer,
+Wo ihr des Tages Jammer
+Verschlafen und vergessen sollt.
+
+Seht ihr den Mond dort stehen?
+Er ist nur halb zu sehen,
+Und ist doch rund und schön!
+So sind wohl manche Sachen,
+Die wir getrost belachen,
+Weil unsre Augen sie nicht sehn.
+
+Wir stolze Menschenkinder
+Sind eitel arme Sünder
+Und wissen gar nicht viel;
+Wir spinnen Luftgespinste
+Und suchen viele Künste
+Und kommen weiter von dem Ziel.
+
+Gott, laß uns dein Heil schauen,
+Auf nichts Vergänglichs trauen,
+Nicht Eitelkeit uns freun!
+Laß uns einfältig werden
+Und vor dir hier auf Erden
+Wie Kinder fromm und fröhlich sein!
+
+Wollst endlich sonder Grämen
+Aus dieser Welt uns nehmen
+Durch einen sanften Tod!
+Und, wenn du uns genommen,
+Laß uns in Himmel kommen,
+Du unser Herr und unser Gott!
+
+So legt euch denn, ihr Brüder,
+In Gottes Namen nieder;
+Kalt ist der Abendhauch.
+Verschon uns, Gott, mit Strafen,
+Und laß uns ruhig schlafen!
+Und unsern kranken Nachbar auch!`,
+    deutung: 'Strophe 1–2 zeigen eine friedliche Abendlandschaft. In Strophe 3 wird der halb sichtbare Mond zum Gleichnis: Vieles ist wirklich, auch wenn wir es nicht sehen. Strophe 4 kritisiert den Hochmut der Menschen, die sich auf ihr Wissen verlassen („Luftgespinste“). Es folgen Bitten an Gott und ein Gute-Nacht-Wunsch an die Gemeinschaft, der auch den „kranken Nachbar“ einschließt. Das Gedicht gehört in die Zeit der Aufklärung, zeigt aber deren Grenzen: Empfindsamkeit und Frömmigkeit statt reiner Vernunft.',
+    stellen: [
+      { v: [4, 6], d: 'Personifikation („schweiget“) und Farbkontraste: Natur in feierlicher Ruhe.' },
+      { v: [13, 18], d: 'Der halbe Mond als Gleichnis: Erkenntnisgrenzen des Menschen – Kritik an einer Vernunft, die nur Sichtbares gelten lässt.' },
+      { v: [19, 24], d: 'Selbstkritik im „wir“: Hochmut, Eitelkeit, „Luftgespinste“ der Gelehrsamkeit.' },
+      { v: [37, 42], d: 'Gemeinschaft und Nächstenliebe: Der Schlussvers schließt den kranken Nachbarn ein – Humanität im Kleinen.' }
+    ]
+  },
+  {
+    id: 'andenmond',
+    title: 'An den Mond',
+    author: 'Johann Wolfgang Goethe',
+    year: 'erste Fassung 1777/78, überarbeitete Fassung 1789',
+    yearShort: '1789',
+    epoch: 'klassik',
+    form: '9 Strophen à 4 Verse, Kreuzreim, Trochäus abwechselnd vier- und dreihebig, durchgehend männliche Kadenz',
+    theme: 'Die Natur (Mond und Fluss) als vertrauter Freund eines einsamen, enttäuschten Ich',
+    motive: ['Mond', 'Fluss', 'Freundschaft', 'Einsamkeit', 'verlorene Liebe', 'Rückzug'],
+    text: `Füllest wieder Busch und Tal
+Still mit Nebelglanz,
+Lösest endlich auch einmal
+Meine Seele ganz;
+
+Breitest über mein Gefild
+Lindernd deinen Blick,
+Wie des Freundes Auge mild
+Über mein Geschick.
+
+Jeden Nachklang fühlt mein Herz
+Froh- und trüber Zeit,
+Wandle zwischen Freud und Schmerz
+In der Einsamkeit.
+
+Fließe, fließe, lieber Fluß!
+Nimmer werd ich froh;
+So verrauschte Scherz und Kuß,
+Und die Treue so.
+
+Ich besaß es doch einmal,
+Was so köstlich ist!
+Daß man doch zu seiner Qual
+Nimmer es vergißt!
+
+Rausche, Fluß, das Tal entlang,
+Ohne Rast und Ruh,
+Rausche, flüstre meinem Sang
+Melodien zu,
+
+Wenn du in der Winternacht
+Wütend überschwillst,
+Oder um die Frühlingspracht
+Junger Knospen quillst.
+
+Selig, wer sich vor der Welt
+Ohne Haß verschließt,
+Einen Freund am Busen hält
+Und mit dem genießt,
+
+Was, von Menschen nicht gewußt
+Oder nicht bedacht,
+Durch das Labyrinth der Brust
+Wandelt in der Nacht.`,
+    deutung: 'Das Ich wendet sich an den Mond, dessen mildes Licht die Seele löst (Str. 1–2). Im Schutz der Nacht blickt es auf frohe und trübe Zeiten zurück und klagt über eine verlorene Liebe (Str. 3–5). Der Fluss wird zum Sinnbild der vergehenden Zeit und zugleich zum Begleiter des eigenen Gesangs (Str. 4, 6, 7). Am Ende preist das Ich, wer sich „ohne Haß“ von der Welt zurückzieht und mit einem Freund das teilt, was im „Labyrinth der Brust“ verborgen ist. Zwischen Sturm und Drang (Gefühl, Naturbeseelung) und Klassik (Maß, gleichmäßige Form, Freundschaft als Ideal).',
+    stellen: [
+      { v: [1, 4], d: 'Ellipse (fehlendes „du“) und Anrede: Der Mond wirkt still und lösend auf die Seele.' },
+      { v: [7, 8], d: 'Vergleich: Der Mondblick ist wie das milde Auge eines Freundes – Natur als Vertraute.' },
+      { v: [11, 11], d: 'Antithese „Freud und Schmerz“: Das Ich schwankt zwischen den Polen.' },
+      { v: [13, 16], d: 'Geminatio „Fließe, fließe“: Der Fluss als Symbol der vergehenden Zeit und der verlorenen Liebe.' },
+      { v: [33, 36], d: '„Labyrinth der Brust“: Metapher für verworrene, unausgesprochene Gefühle, die nur ein Freund versteht.' }
+    ]
+  },
+  {
     id: 'prometheus',
     title: 'Prometheus',
     author: 'Johann Wolfgang Goethe',
@@ -755,6 +935,7 @@ Triffst du nur das Zauberwort.`,
 ];
 
 window.EPOCH_LABEL = {
+  aufklaerung: 'Aufklärung / Empfindsamkeit',
   sturm: 'Sturm und Drang',
   klassik: 'Weimarer Klassik',
   zwischen: 'Zwischen Klassik und Romantik',

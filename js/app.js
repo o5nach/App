@@ -42,6 +42,21 @@
 
   function shuffle(a) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
 
+  /* ================= Videos ================= */
+  const ytUrl = id => `https://www.youtube.com/watch?v=${id}`;
+  const ytSearch = q => `https://www.youtube.com/results?search_query=${encodeURIComponent(q)}`;
+  function videoLinks(list, opts = {}) {
+    if (!list.length) return '';
+    return `<div class="videos${opts.compact ? ' compact' : ''}">${list.map(v => `
+      <a class="video" href="${ytUrl(v.id)}" target="_blank" rel="noopener noreferrer">
+        <span class="play" aria-hidden="true"></span>
+        <span class="vtitle">${esc(v.title)}</span>
+        <span class="vsrc">YouTube ↗</span>
+      </a>`).join('')}</div>`;
+  }
+  const videosFor = topic => window.VIDEOS.filter(v => v.topic === topic);
+  const videosForPoem = id => window.VIDEOS.filter(v => v.poem === id);
+
   /* ================= Gedichtsatz ================= */
   function renderPoemText(text, opts = {}) {
     const P = window.parsePoem(text);
@@ -212,8 +227,8 @@
   /* ================= Navigation & Router ================= */
   const NAV = [
     ['start', 'Start'], ['werkstatt', 'Werkstatt'], ['gedichte', 'Gedichte'], ['paare', 'Vergleichspaare'],
-    ['epochen', 'Epochen'], ['stilmittel', 'Stilmittel'], ['metrum', 'Metrum & Reim'],
-    ['formulieren', 'Formulieren'], ['training', 'Training'], ['checkliste', 'Checkliste']
+    ['musteraufsatz', 'Musteraufsatz'], ['epochen', 'Epochen'], ['stilmittel', 'Stilmittel'], ['metrum', 'Metrum & Reim'],
+    ['formulieren', 'Formulieren'], ['training', 'Training'], ['videos', 'Videos'], ['checkliste', 'Checkliste']
   ];
   $('#nav').innerHTML = NAV.map(([id, label]) => `<a href="#${id}" data-r="${id}">${label}</a>`).join('');
 
@@ -244,7 +259,7 @@
         <div class="stack">
           <span class="eyebrow">Kursstufe 2 · Baden-Württemberg · Literatur um 1800</span>
           <h1>Gedichte vergleichen, Schritt für Schritt.</h1>
-          <p class="lead">Sturm und Drang, Klassik und Romantik verstehen, Gedichte genau analysieren und einen Vergleich schreiben, der überzeugt. Mit 18 Originalgedichten, Musterpaaren, Formulierungshilfen und einem automatischen Text-Check.</p>
+          <p class="lead">Aufklärung, Sturm und Drang, Klassik und Romantik verstehen, Gedichte genau analysieren und einen Vergleich schreiben, der überzeugt. Mit ${window.POEMS.length} Originalgedichten, Musterpaaren, einem kommentierten Musteraufsatz, Erklärvideos und einem automatischen Text-Check.</p>
           <div class="row">
             <a class="btn primary" href="#werkstatt">Vergleich schreiben</a>
             <a class="btn" href="#paare">Musterpaare ansehen</a>
@@ -279,13 +294,22 @@
           <div id="timeplan"></div>
         </div>
         <div class="panel stack">
-          <h2>Die drei Epochen auf einen Blick</h2>
+          <h2>Die Epochen auf einen Blick</h2>
           ${window.EPOCHS.map(e => `
             <a class="card" href="#epochen" style="--c:var(--${e.id})">
               <div class="row" style="justify-content:space-between"><h3>${e.name}</h3><span class="tag ${e.id}">${e.time}</span></div>
               <p class="muted small">${e.leit}</p>
             </a>`).join('')}
-          <div class="callout info small">Tipp: Natur kommt in allen drei Epochen vor. Entscheidend ist, <b>wie</b> sie gestaltet ist.</div>
+          <div class="callout info small">Tipp: Natur kommt in allen Epochen vor. Entscheidend ist, <b>wie</b> sie gestaltet ist.</div>
+        </div>
+      </section>
+
+      <section class="panel muster-teaser" style="margin-bottom:40px">
+        <div class="stack">
+          <span class="eyebrow">Kommentierter Musteraufsatz</span>
+          <h2>${esc(window.MUSTER.titel)}</h2>
+          <p class="muted">Ein vollständiger Schüleraufsatz, Absatz für Absatz kommentiert: Was gelingt, was kostet Punkte, und welcher Baustein des Aufsatzes gerade dran ist.</p>
+          <div class="row"><a class="btn primary" href="#musteraufsatz">Musteraufsatz lesen</a><a class="btn" href="#videos">Erklärvideos</a></div>
         </div>
       </section>
 
@@ -330,27 +354,27 @@
 
   /* ================= EPOCHEN ================= */
   routes.epochen = function () {
-    const span = [1760, 1840];
+    const span = [1715, 1840];
     const pct = y => ((y - span[0]) / (span[1] - span[0]) * 100).toFixed(2);
     const bars = [
-      ['sturm', 1767, 1785, 0], ['klassik', 1786, 1805, 24], ['romantik', 1795, 1835, 0]
+      ['aufklaerung', 1720, 1785, 0], ['sturm', 1767, 1785, 26], ['klassik', 1786, 1805, 0], ['romantik', 1795, 1835, 26]
     ];
-    const ticks = [1770, 1780, 1790, 1800, 1810, 1820, 1830];
+    const ticks = [1720, 1740, 1760, 1780, 1800, 1820, 1840];
     view.innerHTML = `
       <div class="page-head">
         <span class="eyebrow">Epochenwissen</span>
         <h1>Literatur um 1800</h1>
-        <p class="lead">Drei Epochen überlappen sich und reagieren aufeinander. Im Vergleich erklärst du Unterschiede zwischen zwei Gedichten oft genau mit diesen Epochenmerkmalen.</p>
+        <p class="lead">Vier Epochen überlappen sich und reagieren aufeinander: Die Aufklärung setzt auf Vernunft, der Sturm und Drang antwortet mit Gefühl, die Klassik sucht den Ausgleich, die Romantik die Sehnsucht nach dem Unendlichen. Im Vergleich erklärst du Unterschiede zwischen zwei Gedichten oft genau mit diesen Epochenmerkmalen.</p>
       </div>
       <div class="panel" style="margin-bottom:28px">
-        <div class="timeline" role="img" aria-label="Zeitleiste: Sturm und Drang 1767 bis 1785, Weimarer Klassik 1786 bis 1805, Romantik 1795 bis 1835, Französische Revolution 1789">
+        <div class="timeline" role="img" aria-label="Zeitleiste: Aufklärung 1720 bis 1785, Sturm und Drang 1767 bis 1785, Weimarer Klassik 1786 bis 1805, Romantik 1795 bis 1835, Französische Revolution 1789">
           ${bars.map(([id, s, e, top]) => `<div class="bar" style="left:${pct(s)}%;width:${pct(e + span[0] - s)}%;top:${top}px;background:var(--${id})">${window.EPOCH_LABEL[id]}</div>`).join('')}
           <div class="evt" style="left:${pct(1789)}%" title="1789 Französische Revolution"></div>
           <div class="axis">${ticks.map(t => `<span style="left:${pct(t)}%">${t}</span>`).join('')}</div>
         </div>
         <p class="small muted">Senkrechte Linie: 1789 Französische Revolution. Die Grenzen sind fließend – Goethe schreibt in allen drei Phasen, Hölderlin steht zwischen Klassik und Romantik.</p>
       </div>
-      <div class="grid-3" style="margin-bottom:36px">
+      <div class="grid-2" style="margin-bottom:36px">
         ${window.EPOCHS.map(e => `
           <article class="card epoch-card" style="--c:var(--${e.id})" id="ep-${e.id}">
             <div class="row" style="justify-content:space-between"><h2>${e.name}</h2><span class="tag ${e.id}">${e.time}</span></div>
@@ -365,6 +389,7 @@
               <div><dt>Autoren</dt><dd>${e.autoren}</dd></div>
               <div><dt>Daran erkennst du es im Gedicht</dt><dd><ul class="signals">${e.signale.map(s => `<li>${s}</li>`).join('')}</ul></dd></div>
               <div><dt>Gedichte in der App</dt><dd class="row">${e.gedichte.map(id => `<a class="chip" href="#gedicht-${id}">${esc(POEM[id].title)}</a>`).join('')}</dd></div>
+              <div><dt>Erklärvideos</dt><dd>${videoLinks(videosFor(e.id), { compact: true })}</dd></div>
             </dl>
           </article>`).join('')}
       </div>
@@ -372,7 +397,7 @@
         <h2>Vergleichstabelle</h2>
         <p class="muted">Ideal zum Lernen: Lies eine Zeile von links nach rechts, um zu sehen, wie sich ein Aspekt über die Epochen verändert.</p>
         <div class="table-wrap"><table>
-          <thead><tr><th>Aspekt</th><th>Sturm und Drang</th><th>Weimarer Klassik</th><th>Romantik</th></tr></thead>
+          <thead><tr><th>Aspekt</th><th>Aufklärung</th><th>Sturm und Drang</th><th>Weimarer Klassik</th><th>Romantik</th></tr></thead>
           <tbody>${window.EPOCH_TABLE.map(r => `<tr>${r.map(c => `<td>${c}</td>`).join('')}</tr>`).join('')}</tbody>
         </table></div>
         <div class="callout small"><b>Hölderlin</b> („Hälfte des Lebens“) lässt sich keiner Epoche eindeutig zuordnen: antike Formen und Harmoniestreben verbinden ihn mit der Klassik, Zerrissenheit und Verlustangst mit der Romantik. Im Abitur genügt es, diese Zwischenstellung zu begründen.</div>
@@ -386,10 +411,10 @@
       <div class="page-head">
         <span class="eyebrow">Textsammlung</span>
         <h1>Gedichte</h1>
-        <p class="lead">${window.POEMS.length} zentrale Gedichte der Literatur um 1800 mit Verszählung, Formangaben, Deutungsansatz und Schlüsselstellen. Oder füge ein eigenes Gedicht ein, um Verse zu nummerieren und das Reimschema zu bestimmen.</p>
+        <p class="lead">${window.POEMS.length} zentrale Gedichte von der Aufklärung bis zur Romantik mit Verszählung, Formangaben, Deutungsansatz und Schlüsselstellen. Oder füge ein eigenes Gedicht ein, um Verse zu nummerieren und das Reimschema zu bestimmen.</p>
       </div>
       <div class="row" style="margin-bottom:18px" id="gf">
-        ${[['alle', 'Alle'], ['sturm', 'Sturm und Drang'], ['klassik', 'Klassik'], ['zwischen', 'Zwischen Klassik und Romantik'], ['romantik', 'Romantik']].map(([k, l]) => `<button class="chip" data-f="${k}" aria-pressed="${k === filter}">${l}</button>`).join('')}
+        ${[['alle', 'Alle'], ['aufklaerung', 'Aufklärung'], ['sturm', 'Sturm und Drang'], ['klassik', 'Klassik'], ['zwischen', 'Zwischen Klassik und Romantik'], ['romantik', 'Romantik']].map(([k, l]) => `<button class="chip" data-f="${k}" aria-pressed="${k === filter}">${l}</button>`).join('')}
         <input type="search" id="gsearch" placeholder="Titel, Autor oder Motiv suchen" style="max-width:280px;margin-left:auto" aria-label="Gedichte durchsuchen">
       </div>
       <div class="grid" id="glist"></div>
@@ -496,6 +521,8 @@
               <button class="btn primary" data-ws="a">Als Gedicht A in die Werkstatt</button>
               <button class="btn" data-ws="b">Als Gedicht B in die Werkstatt</button>
             </div>
+            ${videosForPoem(id).length ? `<p class="small muted">Erklärvideos zu diesem Gedicht:</p>${videoLinks(videosForPoem(id))}` : ''}
+            ${id === window.MUSTER.gedichtA ? `<div class="callout small">Zu diesem Gedicht gibt es einen <a href="#musteraufsatz">kommentierten Musteraufsatz</a>.</div>` : ''}
             ${pairs.length ? `<p class="small muted">Vergleichspaare mit diesem Gedicht:</p><div class="grid">${pairs.map(pairCard).join('')}</div>` : ''}
           </section>
         </div>
@@ -645,7 +672,7 @@
     const ws = loadWS();
     const save = () => saveWS(ws);
     const poemOptions = sel => `<option value="eigen"${sel === 'eigen' ? ' selected' : ''}>Eigenes Gedicht einfügen …</option>` +
-      ['sturm', 'klassik', 'zwischen', 'romantik'].map(ep => `<optgroup label="${window.EPOCH_LABEL[ep]}">` +
+      ['aufklaerung', 'sturm', 'klassik', 'zwischen', 'romantik'].map(ep => `<optgroup label="${window.EPOCH_LABEL[ep]}">` +
         window.POEMS.filter(p => p.epoch === ep).map(p => `<option value="${p.id}"${p.id === sel ? ' selected' : ''}>${esc(p.title)} (${esc(p.author.split(' ').pop())})</option>`).join('') + '</optgroup>').join('');
 
     view.innerHTML = `
@@ -925,8 +952,8 @@
     }
 
     // Epochenbezug
-    if (/(sturm und drang|klassik|klassisch|romantik|romantisch)/.test(low)) add('ok', 'Ein Epochenbezug ist vorhanden.');
-    else add('warn', 'Stelle einen Epochenbezug her (Sturm und Drang, Klassik, Romantik) und erkläre damit Unterschiede.');
+    if (/(aufklärung|aufklärerisch|empfindsam|sturm und drang|klassik|klassisch|romantik|romantisch)/.test(low)) add('ok', 'Ein Epochenbezug ist vorhanden.');
+    else add('warn', 'Stelle einen Epochenbezug her (Aufklärung, Sturm und Drang, Klassik, Romantik) und erkläre damit Unterschiede.');
 
     // Lyrisches Ich vs. Autor
     const authorNames = ['Goethe', 'Schiller', 'Eichendorff', 'Novalis', 'Brentano', 'Hölderlin', 'der Dichter', 'der Autor'];
@@ -977,7 +1004,8 @@
         ${groups.map(g => `<button class="chip" data-g="${g}" aria-pressed="${g === grp}">${g}</button>`).join('')}
         <input type="search" id="smq" placeholder="Stilmittel suchen" style="max-width:240px;margin-left:auto" aria-label="Stilmittel suchen">
       </div>
-      <div class="grid" id="smlist"></div>`;
+      <div class="grid" id="smlist"></div>
+      <section class="stack" style="margin-top:36px"><h2>Erklärvideos</h2>${videoLinks(videosFor('stilmittel'))}</section>`;
     const draw = () => {
       const q = $('#smq').value.toLowerCase();
       const list = window.STILMITTEL.filter(s => (grp === 'Alle' || s.gruppe === grp) && (!q || (s.name + s.def + s.wirkung).toLowerCase().includes(q)));
@@ -1009,6 +1037,7 @@
         <span class="eyebrow">Form</span>
         <h1>Metrum, Reim und Strophenform</h1>
         <p class="lead">Lies den Vers laut, betone natürlich und markiere die betonten Silben. Das Werkzeug bestimmt dann Versfuß, Hebungszahl und Kadenz.</p>
+        ${videoLinks(videosFor('metrum'), { compact: true })}
       </div>
       <section class="panel stack" style="margin-bottom:32px">
         <h2>Metrum-Werkzeug</h2>
@@ -1163,7 +1192,7 @@
     const start = () => {
       let items;
       if (mode === 'epoche') items = shuffle(window.EPOCH_QUIZ).slice(0, 8).map(q => ({
-        q: q.q, opts: [['sturm', 'Sturm und Drang'], ['klassik', 'Weimarer Klassik'], ['romantik', 'Romantik']], a: q.a, why: q.why, prompt: 'Welcher Epoche ordnest du diese Verse zu?'
+        q: q.q, opts: [['aufklaerung', 'Aufklärung'], ['sturm', 'Sturm und Drang'], ['klassik', 'Weimarer Klassik'], ['romantik', 'Romantik']], a: q.a, why: q.why, prompt: 'Welcher Epoche ordnest du diese Verse zu?'
       }));
       else if (mode === 'stil') items = shuffle(window.STILMITTEL).slice(0, 8).map(s => {
         const wrong = shuffle(window.STILMITTEL.filter(x => x.name !== s.name && x.gruppe === s.gruppe)).slice(0, 2)
@@ -1223,6 +1252,131 @@
       mode = b.dataset.m; $$('#tmodes [data-m]').forEach(x => x.setAttribute('aria-pressed', x === b)); start();
     });
     start();
+  };
+
+  /* ================= MUSTERAUFSATZ ================= */
+  routes.musteraufsatz = function () {
+    const M = window.MUSTER;
+    const pa = POEM[M.gedichtA];
+    const stepTitle = id => (WS_STEPS.find(s => s.id === id) || {}).title || '';
+    view.innerHTML = `
+      <div class="page-head">
+        <span class="eyebrow">Kommentierter Musteraufsatz</span>
+        <h1>${esc(M.titel)}</h1>
+        <p class="lead">Ein echter Schüleraufsatz, unverändert übernommen – auch mit seinen Fehlern. Neben jedem Absatz steht, welche Aufgabe er im Aufsatz erfüllt, was gelingt und was du besser machen kannst.</p>
+        <div class="callout info small"><b>Aufgabe:</b> ${esc(M.aufgabe)}</div>
+      </div>
+      <div class="grid-2" style="margin-bottom:32px">
+        <section class="panel stack">
+          <h2>Was gelingt</h2>
+          <ul class="tick-list good">${M.staerken.map(t => `<li>${esc(t)}</li>`).join('')}</ul>
+        </section>
+        <section class="panel stack">
+          <h2>Was Punkte kostet</h2>
+          <ul class="tick-list warn">${M.verbessern.map(t => `<li>${esc(t)}</li>`).join('')}</ul>
+        </section>
+      </div>
+      <div class="split">
+        <aside class="panel sticky">
+          <div class="poem-head"><span class="eyebrow">Gedicht A</span><h3>${esc(pa.title)}</h3><span class="poem-meta">${esc(pa.author)} · ${esc(pa.year)}</span></div>
+          <div id="m-poem">${renderPoemText(pa.text, { allNumbers: true })}</div>
+          <p class="small muted" style="margin-top:12px"><b>Gedicht B:</b> „${esc(M.gedichtB.title)}“ von ${esc(M.gedichtB.author)} (${esc(M.gedichtB.year)}) ist urheberrechtlich geschützt und deshalb nicht abgedruckt. Du findest es in deinen Unterrichtsmaterialien.</p>
+          <p style="margin-top:8px"><a class="small" href="#gedicht-${pa.id}">Deutung und Schlüsselstellen zu „${esc(pa.title)}“</a></p>
+        </aside>
+        <div class="stack">
+          <div class="row" style="justify-content:space-between">
+            <span class="small muted">Tipp: Absatz antippen, um die zitierten Verse links zu markieren.</span>
+            <button class="chip" id="m-notes" aria-pressed="true">Kommentare anzeigen</button>
+          </div>
+          <div class="muster" id="muster">
+            ${M.absaetze.map((a, i) => `
+              <article class="m-par" data-i="${i}">
+                <div class="m-head"><span class="m-n">${i + 1}</span><span class="m-role">${esc(a.rolle)}</span><span class="tag step">${esc(stepTitle(a.step))}</span></div>
+                <p class="m-text">${esc(a.text)}</p>
+                <div class="m-notes">
+                  <p class="m-good"><b>Gelungen:</b> ${esc(a.gut)}</p>
+                  <p class="m-better"><b>Besser machen:</b> ${esc(a.besser)}</p>
+                </div>
+              </article>`).join('')}
+          </div>
+          <section class="panel stack">
+            <h2>Den Aufsatz durch den Text-Check schicken</h2>
+            <p class="small muted">So arbeitet der automatische Check aus der Werkstatt. Er erkennt viele, aber nicht alle der kommentierten Punkte.</p>
+            <div class="row"><button class="btn primary" id="m-check">Text-Check starten</button><button class="btn" id="m-ws">In die Werkstatt laden</button></div>
+            <div id="m-result"></div>
+          </section>
+          <section class="stack">
+            <h2>Passende Erklärvideos</h2>
+            ${videoLinks(videosFor('vergleich').concat(videosForPoem(pa.id)))}
+          </section>
+        </div>
+      </div>`;
+
+    $('#m-notes').addEventListener('click', e => {
+      const on = e.currentTarget.getAttribute('aria-pressed') !== 'true';
+      e.currentTarget.setAttribute('aria-pressed', on);
+      $('#muster').classList.toggle('hide-notes', !on);
+    });
+    $$('.m-par').forEach(el => el.addEventListener('click', () => {
+      $$('.m-par').forEach(x => x.classList.toggle('active', x === el));
+      const par = M.absaetze[+el.dataset.i];
+      const ranges = [];
+      if (par.step !== 'vergleich') {
+        par.text.replace(/V\.\s*(\d+)\s*(ff?\.)?/gi, (m, n, f) => {
+          n = +n;
+          if (n >= 1 && n <= 36) ranges.push([n, Math.min(36, f ? n + (f.toLowerCase() === 'f.' ? 1 : 3) : n)]);
+          return m;
+        });
+      }
+      $$('#m-poem .vl').forEach(v => { const n = +v.dataset.n; v.classList.toggle('on', ranges.some(r => n >= r[0] && n <= r[1])); });
+      if (ranges.length && window.matchMedia('(min-width: 900px)').matches) {
+        const first = $(`#m-poem .vl[data-n="${Math.min(...ranges.map(r => r[0]))}"]`);
+        if (first) first.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+      }
+    }));
+
+    const asFields = () => {
+      const by = step => M.absaetze.filter(a => a.step === step).map(a => a.text).join('\n\n');
+      return { einleitung: M.absaetze[0].text + '\n\n' + M.absaetze[1].text, hypothese: '', inhalt: by('inhalt'), form: by('form'), deutung: by('deutung'), ueberleitung: '', vergleich: by('vergleich'), epoche: '', schluss: by('schluss') };
+    };
+    const pbObj = { title: M.gedichtB.title, author: M.gedichtB.author };
+    $('#m-check').addEventListener('click', () => {
+      const ws = { fields: asFields(), aspekt: M.aspekt };
+      const res = checkText(ws, pa, pbObj);
+      const ok = res.filter(r => r.level === 'ok').length, total = res.filter(r => r.level !== 'tip').length;
+      $('#m-result').innerHTML = `<div class="score"><b>${ok}/${total}</b><span class="muted">Kriterien erfüllt</span></div>
+        <div class="progress"><span style="width:${total ? ok / total * 100 : 0}%"></span></div>
+        <ul class="feedback">${res.map(r => `<li class="${r.level}"><span>${r.msg}</span></li>`).join('')}</ul>
+        <p class="small muted">Hinweis: Im Musteraufsatz steht die Deutungshypothese in der Einleitung (Absatz 2); der Check sucht sie im eigenen Feld und meldet sie deshalb als fehlend.</p>`;
+    });
+    $('#m-ws').addEventListener('click', () => {
+      const ws = emptyWS();
+      ws.a = { src: pa.id, custom: ws.a.custom };
+      ws.b = { src: 'eigen', custom: { title: M.gedichtB.title, author: M.gedichtB.author, year: M.gedichtB.year, text: '' } };
+      ws.aufgabe = M.aufgabe; ws.aspekt = M.aspekt; ws.fields = Object.assign(ws.fields, asFields()); ws.tab = 'a';
+      saveWS(ws); location.hash = 'werkstatt'; toast('Musteraufsatz in die Werkstatt geladen');
+    });
+  };
+
+  /* ================= VIDEOS ================= */
+  routes.videos = function () {
+    view.innerHTML = `
+      <div class="page-head">
+        <span class="eyebrow">Erklärvideos</span>
+        <h1>Videos zum Lernen</h1>
+        <p class="lead">Ausgewählte Erklärvideos auf YouTube zu Gedichtvergleich, Epochen, Metrum, Stilmitteln und einzelnen Gedichten. Die Videos öffnen sich in einem neuen Tab.</p>
+        <div class="callout small">Die Videos stammen von verschiedenen Kanälen und nicht von deiner Schule. Vergleiche Inhalte immer mit dem Unterricht – Epochengrenzen und Begriffe werden manchmal unterschiedlich angegeben. Falls ein Video nicht mehr verfügbar ist, hilft der Suchlink der jeweiligen Rubrik.</div>
+      </div>
+      <div class="stack-lg">
+        ${window.VIDEO_TOPICS.map(([key, label, q]) => {
+          const list = videosFor(key);
+          const withPoem = key === 'gedichte';
+          return `<section class="stack">
+            <div class="row" style="justify-content:space-between"><h2>${esc(label)}</h2><a class="btn small" href="${ytSearch(q)}" target="_blank" rel="noopener noreferrer">Auf YouTube suchen ↗</a></div>
+            ${withPoem ? [...new Set(list.map(v => v.poem))].map(pid => `<p class="small"><a href="#gedicht-${pid}">${esc(POEM[pid].title)}</a> · ${esc(POEM[pid].author)}</p>${videoLinks(list.filter(v => v.poem === pid))}`).join('') : videoLinks(list)}
+          </section>`;
+        }).join('')}
+      </div>`;
   };
 
   /* ================= CHECKLISTE ================= */

@@ -2,6 +2,21 @@
 
 window.EPOCHS = [
   {
+    id: 'aufklaerung',
+    name: 'Aufklärung',
+    time: 'ca. 1720–1785',
+    leit: 'Vernunft, Toleranz, Mündigkeit',
+    kontext: 'Absolutistische Fürsten (teils „aufgeklärt“ wie Friedrich II.), ein aufstrebendes Bürgertum und große Fortschritte der Naturwissenschaften prägen die Zeit. Kant fasst 1784 das Programm zusammen: „Aufklärung ist der Ausgang des Menschen aus seiner selbstverschuldeten Unmündigkeit.“ Wahlspruch: „Sapere aude! Habe Mut, dich deines eigenen Verstandes zu bedienen!“ Innerhalb der Aufklärung entsteht ab etwa 1740 die Empfindsamkeit, die Gefühl, Freundschaft und Frömmigkeit betont (Klopstock).',
+    mensch: 'Ein vernunftbegabtes, erziehbares Wesen, das durch Bildung zu Tugend und Glück finden kann. Optimismus und Fortschrittsglaube. Literatur soll „nützen und erfreuen“ (prodesse et delectare).',
+    natur: 'Eine vernünftig geordnete Schöpfung, die man genau beobachtet und in der man die Weisheit Gottes erkennt (Brockes, „Irdisches Vergnügen in Gott“). In der Empfindsamkeit weckt die Natur – Mond, Nacht, Gräber – zärtliche Gefühle.',
+    liebe: 'Tugendhaft, vernünftig, gesellig; in der Empfindsamkeit zärtliche Freundschaft und Tränen.',
+    gott: 'Vernunftreligion und Toleranz (Lessing, „Nathan der Weise“, 1779). Zugleich fromme Stimmen, die vor dem Hochmut der Vernunft warnen (Claudius, „Abendlied“).',
+    form: 'Lehrgedicht, Fabel, Epigramm, Ode, Anakreontik. Klare, verständliche Sprache, logischer Aufbau, belehrende Absicht, Witz und Pointe, oft eine Moral am Ende.',
+    autoren: 'Lessing, Gellert, Gleim, Brockes, Wieland, Lichtenberg; Empfindsamkeit: Klopstock, Claudius',
+    signale: ['belehrende Absicht, Moral oder Pointe', 'Appell an Vernunft und Urteilskraft', 'Fabel, Epigramm, Lehrgedicht', 'klare Logik, argumentativer Aufbau', 'Natur als geordnetes Werk Gottes', 'Empfindsamkeit: Freundschaft, Mond, Gräber, Tränen'],
+    gedichte: ['epigramm', 'fruehengraeber', 'abendlied']
+  },
+  {
     id: 'sturm',
     name: 'Sturm und Drang',
     time: 'ca. 1767–1785',
@@ -29,7 +44,7 @@ window.EPOCHS = [
     form: 'Strenge, ausgewogene Formen: Sonett, Distichon, Ode, Elegie, Ballade. Gehobene, klare Sprache, Sentenzen, antike Mythologie, Allgemeingültigkeit statt persönlicher Gefühlsausbrüche.',
     autoren: 'Goethe, Schiller (Hölderlin steht zwischen Klassik und Romantik)',
     signale: ['belehrender, ruhiger Ton', '„wir“ oder „der Mensch“ statt individuellem Ich', 'Sentenzen und Merksätze', 'regelmäßige, strenge Form', 'Antike, Mythologie, Götter', 'Ideal, Forderung (Konjunktiv „sei“)'],
-    gedichte: ['goettliche', 'naturkunst', 'hoffnung', 'naenie']
+    gedichte: ['andenmond', 'goettliche', 'naturkunst', 'hoffnung', 'naenie']
   },
   {
     id: 'romantik',
@@ -49,13 +64,13 @@ window.EPOCHS = [
 ];
 
 window.EPOCH_TABLE = [
-  ['Leitidee', 'Gefühl und Genie', 'Maß und Humanität', 'Sehnsucht und Poesie'],
-  ['Ich / Mensch', 'leidenschaftliches Individuum, Rebell', 'harmonischer, sittlicher Mensch (allgemein, „wir“)', 'sehnsüchtiges, oft einsames, zerrissenes Ich'],
-  ['Natur', 'beseelt, Spiegel der Gefühle, göttlich', 'geordnet, gesetzmäßig, gleichgültig („unfühlend“)', 'geheimnisvoll, Seelenlandschaft, Weg zum Göttlichen'],
-  ['Liebe', 'ekstatisch, gegenwärtig', 'maßvoll, veredelnd', 'unerfüllt, erinnert, ersehnt'],
-  ['Zeit / Raum', 'Gegenwart, Bewegung', 'zeitlos, allgemeingültig', 'Nacht, Ferne, Vergangenheit, Jenseits'],
-  ['Form', 'freie Rhythmen, Volkslied', 'Sonett, Distichon, Ode, Elegie', 'Volksliedstrophe, sehr klangvoll'],
-  ['Sprache', 'Ausrufe, Ellipsen, Neologismen', 'Sentenzen, klar, gehoben', 'Konjunktiv, Synästhesie, Wiederholung']
+  ['Leitidee', 'Vernunft und Tugend', 'Gefühl und Genie', 'Maß und Humanität', 'Sehnsucht und Poesie'],
+  ['Ich / Mensch', 'vernünftiges, erziehbares Wesen', 'leidenschaftliches Individuum, Rebell', 'harmonischer, sittlicher Mensch (allgemein, „wir“)', 'sehnsüchtiges, oft einsames, zerrissenes Ich'],
+  ['Natur', 'geordnetes Werk Gottes, Gegenstand der Erkenntnis', 'beseelt, Spiegel der Gefühle, göttlich', 'geordnet, gesetzmäßig, gleichgültig („unfühlend“)', 'geheimnisvoll, Seelenlandschaft, Weg zum Göttlichen'],
+  ['Liebe', 'tugendhaft, gesellig; empfindsam: Freundschaft', 'ekstatisch, gegenwärtig', 'maßvoll, veredelnd', 'unerfüllt, erinnert, ersehnt'],
+  ['Zeit / Raum', 'Gegenwart, Gesellschaft', 'Gegenwart, Bewegung', 'zeitlos, allgemeingültig', 'Nacht, Ferne, Vergangenheit, Jenseits'],
+  ['Form', 'Fabel, Epigramm, Lehrgedicht, Ode', 'freie Rhythmen, Volkslied', 'Sonett, Distichon, Ode, Elegie', 'Volksliedstrophe, sehr klangvoll'],
+  ['Sprache', 'klar, argumentativ, Pointe, Moral', 'Ausrufe, Ellipsen, Neologismen', 'Sentenzen, klar, gehoben', 'Konjunktiv, Synästhesie, Wiederholung']
 ];
 
 /* Stilmittel: Beispiele werden aus den Gedichten zitiert (p = Gedicht-ID, v = Verse, q = Zitat) */
@@ -91,6 +106,7 @@ window.STILMITTEL = [
   { name: 'Ausruf (Exclamatio)', gruppe: 'Gedanke', def: 'Ausrufesatz, oft mit Interjektion.', ex: { p: 'mailied', v: [11, 12], q: 'O Erd, o Sonne!' }, wirkung: 'zeigt starke Emotion, Begeisterung oder Schmerz.' },
   { name: 'Imperativ', gruppe: 'Gedanke', def: 'Befehlsform.', ex: { p: 'zwielicht', v: [16, 16], q: 'Hüte dich, sei wach und munter!' }, wirkung: 'appelliert, warnt, fordert auf; zeigt Machtanspruch (z. B. bei Prometheus).' },
   { name: 'Konjunktiv II („als ob“)', gruppe: 'Gedanke', def: 'Möglichkeitsform für Irreales oder Gewünschtes.', ex: { p: 'mondnacht', v: [12, 12], q: 'Als flöge sie nach Haus' }, wirkung: 'hält Aussagen in der Schwebe zwischen Wirklichkeit und Ahnung, typisch romantisch.' },
+  { name: 'Pointe', gruppe: 'Gedanke', def: 'Überraschende, zugespitzte Wendung am Schluss, typisch für Epigramm und Fabel.', ex: { p: 'epigramm', v: [3, 4], q: 'fleißiger gelesen' }, wirkung: 'bricht eine Erwartung, macht die Aussage witzig und einprägsam, regt zum Nachdenken an – typisch für die Aufklärung.' },
   { name: 'Mythologische Anspielung', gruppe: 'Gedanke', def: 'Verweis auf antike Götter und Mythen.', ex: { p: 'naenie', v: [14, 14], q: 'Orkus' }, wirkung: 'verleiht Würde und Allgemeingültigkeit, typisch für die Klassik.' }
 ];
 
@@ -232,6 +248,54 @@ window.PAIRS = [
       ['Klang', 'helle, schnelle Rhythmen, Reim', 'reimlos; harte Laute am Ende („Klirren“)']
     ],
     these: 'Im „Mailied“ bestätigt die Natur das Glück des Ich; in „Hälfte des Lebens“ wird gerade die Schönheit der Natur zum Maßstab eines drohenden Verlustes.'
+  },
+  {
+    id: 'andenmond-abendlied',
+    a: 'andenmond', b: 'abendlied',
+    aspekt: 'Mond und Nacht als Quelle von Trost',
+    aufgabe: 'Interpretieren Sie Goethes „An den Mond“. Vergleichen Sie das Gedicht anschließend mit Claudius’ „Abendlied“ im Hinblick auf die Bedeutung von Mond und Nacht für den Menschen.',
+    kern: 'Der Mond als stiller Freund eines einsamen Ich gegen den Mond als Gleichnis für die Grenzen menschlicher Erkenntnis.',
+    gemeinsam: ['Der Mond ist in beiden Gedichten Ausgangspunkt und Bezugspunkt.', 'Beide verbinden Abend- und Nachtstimmung mit der Suche nach Ruhe und Trost.', 'Beide sind liedhaft, regelmäßig gereimt und wurden vielfach vertont.'],
+    unterschiede: [
+      ['Sprechsituation', 'einzelnes Ich spricht Mond und Fluss direkt an', '„wir“ und „ihr“: Gemeinschaft, Gebet, Gute-Nacht-Wunsch'],
+      ['Trostquelle', 'Natur als Freund, ein vertrauter Mensch', 'Gott, Gottvertrauen, Gemeinschaft'],
+      ['Haltung zur Welt', 'Rückzug vor der Welt „ohne Haß“', 'Demut, Kritik am Hochmut der Vernunft („Luftgespinste“)'],
+      ['Gefühl', 'Klage über verlorene Liebe, innere Zerrissenheit', 'Gelassenheit, Geborgenheit, Mitgefühl („kranken Nachbar“)'],
+      ['Form', 'Kreuzreim, Trochäus, männliche Kadenz', 'Schweifreim, Jambus, Volks- und Kirchenliedton'],
+      ['Epoche', 'zwischen Sturm und Drang und Klassik', 'Aufklärung/Empfindsamkeit mit Vernunftkritik']
+    ],
+    these: 'Bei Claudius führt der Blick auf den halb sichtbaren Mond zu Demut vor Gott und zur Einsicht in die Grenzen der Vernunft; bei Goethe wird der Mond zum stillen Freund, der dem vereinzelten Ich hilft, sein Leid zu tragen.'
+  },
+  {
+    id: 'abendlied-mondnacht',
+    a: 'abendlied', b: 'mondnacht',
+    aspekt: 'Die Nacht als Erfahrung des Göttlichen',
+    aufgabe: 'Interpretieren Sie Eichendorffs „Mondnacht“. Vergleichen Sie es mit Claudius’ „Abendlied“ unter dem Aspekt der religiösen Deutung der Nacht.',
+    kern: 'Gebet und Gottvertrauen in der Aufklärung gegen romantische Ahnung des Göttlichen in der Natur.',
+    gemeinsam: ['Mondnacht, Stille und Nebel bzw. Blütenschimmer prägen die Szene.', 'In beiden hat die Nacht eine religiöse Dimension.', 'Beide verwenden einen schlichten Volksliedton.'],
+    unterschiede: [
+      ['Gottesbezug', 'Gott wird direkt im Gebet angeredet', 'Göttliches nur in Bildern geahnt (Himmel küsst Erde)'],
+      ['Modus', 'Indikativ, Imperative, Bitten', 'Konjunktiv II („als hätt“, „als flöge“)'],
+      ['Gemeinschaft', '„wir“, „Brüder“, „Nachbar“', 'einzelne Seele'],
+      ['Erkenntnis', 'Grenzen der Vernunft, Demut', 'Gefühl, Ahnung, Sehnsucht nach Heimat'],
+      ['Epoche', 'Aufklärung/Empfindsamkeit', 'Romantik']
+    ],
+    these: 'Claudius ordnet die Nacht in ein vertrauensvolles Gebet ein, Eichendorff macht sie selbst zum Ort einer Ahnung des Göttlichen, die in der Schwebe bleibt.'
+  },
+  {
+    id: 'epigramm-naturkunst',
+    a: 'epigramm', b: 'naturkunst',
+    aspekt: 'Kunstverständnis und Aufgabe der Dichtung',
+    aufgabe: 'Interpretieren Sie Goethes „Natur und Kunst“. Vergleichen Sie es mit Lessings Epigramm „Die Sinngedichte an den Leser“ im Hinblick auf das jeweilige Verständnis von Dichtung.',
+    kern: 'Dichtung soll gelesen und genutzt werden (Aufklärung) gegen Dichtung als Ergebnis von Maß und Selbstbeschränkung (Klassik).',
+    gemeinsam: ['Beide sind poetologische Gedichte, die über Kunst nachdenken.', 'Beide arbeiten mit Antithesen und enden mit einer zugespitzten Aussage.', 'Beide verbinden Form und Aussage eng miteinander (Kürze bzw. strenge Sonettform).'],
+    unterschiede: [
+      ['Blickrichtung', 'Leser und Literaturbetrieb', 'Künstler und seine Bildung'],
+      ['Ton', 'witzig, ironisch, kritisch', 'ernst, reflektierend, sentenzhaft'],
+      ['Ziel der Kunst', 'Nutzen: gelesen und verstanden werden', 'Vollendung durch Maß und Gesetz'],
+      ['Form', 'Epigramm, 4 Verse, Pointe', 'Sonett, 14 Verse, These – Synthese']
+    ],
+    these: 'Lessing fordert eine Dichtung, die im Alltag der Leser ankommt, Goethe eine Dichtung, die durch Selbstbeschränkung zur Vollendung findet – Nutzen der Aufklärung gegen Ideal der Klassik.'
   }
 ];
 
@@ -390,5 +454,44 @@ window.EPOCH_QUIZ = [
   { q: 'Auch das Schöne muß sterben! Das Menschen und Götter bezwinget', a: 'klassik', why: 'Antike Form (Distichon), Mythologie, allgemeine Aussage (Schiller, „Nänie“).' },
   { q: 'Ach, wer da mitreisen könnte / In der prächtigen Sommernacht!', a: 'romantik', why: 'Fernweh, Konjunktiv, Nacht (Eichendorff, „Sehnsucht“).' },
   { q: 'Umfangend umfangen! / Aufwärts an deinen Busen, / Alliebender Vater!', a: 'sturm', why: 'Ekstatische Verschmelzung mit dem Göttlichen in der Natur (Goethe, „Ganymed“).' },
-  { q: 'Im Herzen kündet es laut sich an: / Zu was Besserm sind wir geboren!', a: 'klassik', why: 'Allgemeingültiges „wir“, idealistisches Menschenbild (Schiller, „Hoffnung“).' }
+  { q: 'Im Herzen kündet es laut sich an: / Zu was Besserm sind wir geboren!', a: 'klassik', why: 'Allgemeingültiges „wir“, idealistisches Menschenbild (Schiller, „Hoffnung“).' },
+  { q: 'Wir stolze Menschenkinder / Sind eitel arme Sünder / Und wissen gar nicht viel', a: 'aufklaerung', why: 'Demut und Kritik am Hochmut der Vernunft im Volksliedton (Claudius, „Abendlied“) – Aufklärung/Empfindsamkeit.' },
+  { q: 'Wir wollen weniger erhoben / Und fleißiger gelesen sein.', a: 'aufklaerung', why: 'Epigramm mit witziger Pointe und Kritik (Lessing) – typisch für die Aufklärung.' },
+  { q: 'Willkommen, o silberner Mond, / Schöner, stiller Gefährt der Nacht!', a: 'aufklaerung', why: 'Empfindsame Ode: Mond als Freund, Freundschaftskult (Klopstock, „Die frühen Gräber“).' },
+  { q: 'Selig, wer sich vor der Welt / Ohne Haß verschließt, / Einen Freund am Busen hält', a: 'klassik', why: 'Maßvoller Rückzug und Freundschaft als Ideal (Goethe, „An den Mond“, Fassung 1789) – Übergang zur Klassik.' }
+];
+
+window.VIDEOS = [
+  { topic: 'vergleich', id: 'e49yRjOOS-U', title: 'Gedichtvergleich in drei Minuten' },
+  { topic: 'vergleich', id: '6pE1Anzje1A', title: 'Deutsch – Einfach erklärt: Die Interpretation eines Gedichts – der Gedichtvergleich (Abitur)' },
+  { topic: 'vergleich', id: 'ckts3jC0R_U', title: 'Gedichtvergleich im Abitur – So geht das (nicht!)' },
+  { topic: 'aufklaerung', id: 'DMhQ7nrhj8o', title: 'Die Aufklärung to go (Die literarische Epoche in 6,5 Minuten)' },
+  { topic: 'aufklaerung', id: '4OlmG5tPEJY', title: 'Die Aufklärung – Epochenüberblick und Analysehilfe' },
+  { topic: 'sturm', id: 'BZPpVMx6OD4', title: 'Sturm und Drang | musstewissen Deutsch' },
+  { topic: 'sturm', id: 'zqcpgKm-xRY', title: 'Sturm und Drang to go (Die literarische Epoche in 4,5 Minuten)' },
+  { topic: 'sturm', id: 'GeJqr5my_Mw', title: 'Sturm und Drang – Epochenumbruch (Vergleich mit der Aufklärung)' },
+  { topic: 'klassik', id: 'C_ESA8wIlO8', title: 'Die Weimarer Klassik to go (Die literarische Epoche in 6 Minuten)' },
+  { topic: 'klassik', id: '2E27oJgTf80', title: 'Literaturepoche Weimarer Klassik – Vertreter, Themen, Motive' },
+  { topic: 'romantik', id: 'JRFvJR8oQBk', title: 'Die Romantik | musstewissen Deutsch' },
+  { topic: 'romantik', id: 'YL1rUCZ6ZqQ', title: 'Die Literatur der Romantik to go (Die literarische Epoche in 8 Minuten)' },
+  { topic: 'metrum', id: '04qvuuwKmgU', title: 'So bestimmst du das Metrum im Gedicht | musstewissen Deutsch' },
+  { topic: 'stilmittel', id: 'K5jzvz8TxWQ', title: 'Rhetorische Mittel erkennen | musstewissen Deutsch' },
+  { topic: 'stilmittel', id: 'jJDmvLFqgIQ', title: 'Rhetorische Stilmittel: Die 17 wichtigsten Figuren einfach erklärt' },
+  { topic: 'gedichte', poem: 'mondnacht', id: '3pnt0Ud0j0c', title: 'Eichendorff: „Mondnacht“. Zur Interpretation eines romantischen Gedichts' },
+  { topic: 'gedichte', poem: 'mondnacht', id: 'tAoRYkkQIWk', title: '„Fallen“ vermeiden bei der Gedichtinterpretation (Eichendorffs „Mondnacht“)' },
+  { topic: 'gedichte', poem: 'prometheus', id: 'bVqthiBaCAk', title: 'Selma erklärt: Goethe, „Prometheus“' },
+  { topic: 'gedichte', poem: 'goettliche', id: 'TEa18Ea8DMg', title: 'Goethe, „Das Göttliche“ – wie der Mensch ein bisschen „übermenschlich“ wird' },
+  { topic: 'gedichte', poem: 'andenmond', id: 'lT6CAZYvPjU', title: 'Selma erklärt: Goethe, „An den Mond“' },
+  { topic: 'gedichte', poem: 'andenmond', id: 'BxJFelUdjMU', title: 'Gedicht und Epoche: Goethe, „An den Mond“ und Sturm und Drang' }
+];
+
+window.VIDEO_TOPICS = [
+  ['vergleich', 'Gedichtvergleich schreiben', 'Gedichtvergleich Abitur'],
+  ['aufklaerung', 'Aufklärung', 'Aufklärung Literaturepoche'],
+  ['sturm', 'Sturm und Drang', 'Sturm und Drang Epoche'],
+  ['klassik', 'Weimarer Klassik', 'Weimarer Klassik Epoche'],
+  ['romantik', 'Romantik', 'Romantik Literaturepoche'],
+  ['metrum', 'Metrum bestimmen', 'Metrum bestimmen Gedicht'],
+  ['stilmittel', 'Stilmittel', 'rhetorische Stilmittel Gedichtanalyse'],
+  ['gedichte', 'Einzelne Gedichte', 'Gedichtinterpretation Goethe Eichendorff']
 ];
